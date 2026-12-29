@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in complete</title>
+<body style="max-width:40rem;margin:3rem auto;padding:0 1rem;font-family:sans-serif;line-height:1.6">
+<h1>Sign-in complete</h1>
+<p>Copy the code below and paste it into the tool on the owner's computer. Do not share it with anyone.</p>
+<p><code id="code" style="word-break:break-all"></code></p>
+<p id="err" style="color:#b00"></p>
+<script>
+const q = new URLSearchParams(location.search);
+document.getElementById("code").textContent = q.get("code") || "";
+if (!q.get("code")) document.getElementById("err").textContent = q.get("error_description") || q.get("error") || "No code in this address.";
+</script>
+<p><a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a></p>
+</body>
+</html>
